@@ -1,0 +1,356 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Futura PT";
+  src: url("/fonts/FuturaPT-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Futura PT";
+  src: url("/fonts/FuturaPT-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Futura PT";
+  src: url("/fonts/FuturaPT-Demi.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Futura PT";
+  src: url("/fonts/FuturaPT-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Futura PT";
+  src: url("/fonts/FuturaPT-Heavy.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 272 100% 10%;
+    --foreground: 0 0% 100%;
+    --card: 272 78% 14%;
+    --card-foreground: 0 0% 100%;
+    --popover: 272 78% 14%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 38 94% 59%;
+    --primary-foreground: 272 100% 12%;
+    --secondary: 272 55% 20%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 272 45% 18%;
+    --muted-foreground: 272 20% 78%;
+    --accent: 140 97% 24%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 272 45% 28%;
+    --input: 272 45% 22%;
+    --ring: 38 94% 59%;
+    --sidebar: 272 95% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --radius: 0.75rem;
+    --main: #4c008e;
+    --accent-gold: #f9b233;
+    --loud: #017828;
+  }
+
+  .dark {
+    --background: 272 100% 10%;
+    --foreground: 0 0% 100%;
+    --card: 272 78% 14%;
+    --card-foreground: 0 0% 100%;
+    --popover: 272 78% 14%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 38 94% 59%;
+    --primary-foreground: 272 100% 12%;
+    --secondary: 272 55% 20%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 272 45% 18%;
+    --muted-foreground: 272 20% 78%;
+    --accent: 140 97% 24%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 272 45% 28%;
+    --input: 272 45% 22%;
+    --ring: 38 94% 59%;
+    --sidebar: 272 95% 12%;
+    --sidebar-foreground: 0 0% 100%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Futura PT", ui-sans-serif, system-ui, sans-serif;
+    background-color: #4c008e;
+    background-image:
+      radial-gradient(60% 50% at 50% 0%, rgba(249, 178, 51, 0.12), transparent 60%),
+      radial-gradient(40% 40% at 100% 100%, rgba(1, 120, 40, 0.18), transparent 60%),
+      linear-gradient(180deg, #4c008e 0%, #360066 100%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(249, 178, 51, 0.35);
+    color: #fff;
+  }
+
+  input,
+  textarea {
+    font-feature-settings: inherit;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/[0.1] bg-white/[0.04] shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset];
+  }
+
+  .glass {
+    @apply border border-white/[0.12] bg-[#3a006b]/70 backdrop-blur-xl;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-gold via-[#ffd27a] to-white bg-clip-text text-transparent;
+  }
+
+  .brand-gradient {
+    background-image: linear-gradient(135deg, #f9b233 0%, #ffcc66 45%, #017828 100%);
+  }
+
+  .hairline {
+    @apply border-white/[0.08];
+  }
+}
+
+@layer utilities {
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+  html:not(.dark) .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.16);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ---------- Markdown ---------- */
+.md {
+  @apply text-[15px] leading-7 text-foreground/90;
+  overflow-wrap: anywhere;
+}
+.md > * + * {
+  @apply mt-4;
+}
+.md h1 {
+  @apply mt-8 text-2xl font-semibold tracking-tight text-foreground;
+}
+.md h2 {
+  @apply mt-8 text-xl font-semibold tracking-tight text-foreground;
+}
+.md h3 {
+  @apply mt-6 text-[15px] font-semibold uppercase tracking-wide text-foreground/80;
+}
+.md h4 {
+  @apply mt-5 font-semibold text-foreground;
+}
+.md p {
+  @apply leading-7;
+}
+.md ul {
+  @apply list-disc space-y-1.5 pl-5 marker:text-brand-400/70;
+}
+.md ol {
+  @apply list-decimal space-y-1.5 pl-5 marker:text-brand-400/70;
+}
+.md li > p {
+  @apply mt-0;
+}
+.md a {
+  @apply text-brand-300 underline decoration-brand-400/40 underline-offset-4 transition hover:decoration-brand-300;
+}
+html:not(.dark) .md a {
+  @apply text-brand-700;
+}
+.md strong {
+  @apply font-semibold text-foreground;
+}
+.md blockquote {
+  @apply border-l-2 border-brand-500/40 pl-4 italic text-muted-foreground;
+}
+.md hr {
+  @apply my-8 border-white/10;
+}
+.md table {
+  @apply w-full border-collapse text-sm;
+}
+.md th {
+  @apply border border-white/10 bg-white/[0.03] px-3 py-2 text-left font-medium;
+}
+.md td {
+  @apply border border-white/10 px-3 py-2 align-top;
+}
+.md img {
+  @apply max-w-full rounded-xl border border-white/10;
+}
+.md code {
+  @apply rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] text-brand-200;
+}
+html:not(.dark) .md code {
+  @apply border-black/10 bg-black/[0.05] text-brand-700;
+}
+.md pre {
+  @apply relative mt-4 overflow-x-auto rounded-xl border border-white/[0.08] bg-[#2a004f] p-4 text-[13px] leading-relaxed;
+}
+.md pre code {
+  @apply border-0 bg-transparent p-0 text-[13px] text-inherit;
+}
+
+/* ---------- Syntax highlighting ---------- */
+.hljs-comment,
+.hljs-quote {
+  color: #6b7280;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-doctag {
+  color: #c084fc;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-attr,
+.hljs-attribute {
+  color: #86efac;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #fca5a5;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section,
+.hljs-name {
+  color: #93c5fd;
+}
+.hljs-built_in,
+.hljs-type,
+.hljs-class .hljs-title {
+  color: #67e8f9;
+}
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params {
+  color: #fbbf24;
+}
+.hljs-meta,
+.hljs-meta .hljs-keyword {
+  color: #a1a1aa;
+}
+.hljs-emphasis {
+  font-style: italic;
+}
+.hljs-strong {
+  font-weight: 600;
+}
+
+/* ---------- Misc animations ---------- */
+@keyframes caret {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  50% {
+    opacity: 0;
+  }
+}
+
+.stream-caret::after {
+  content: "в–Ќ";
+  margin-left: 2px;
+  color: #f9b233;
+  animation: caret 1.1s ease-in-out infinite;
+}
+
+@keyframes thinking {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.35;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.thinking-dot {
+  animation: thinking 1.3s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
