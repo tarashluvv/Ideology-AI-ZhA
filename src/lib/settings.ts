@@ -42,7 +42,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   appName: "ZhanaAI",
   ragInstructions:
     "Reference material retrieved from the user's knowledge base is provided below. Use it when relevant, cite it inline as [n], and say so when the material does not contain the answer.",
-  language: "en",
+  language: "ru",
 };
 
 export async function getSettings(): Promise<AppSettings> {

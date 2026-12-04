@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${mono.variable}`} suppressHydrationWarning>
+    <html lang="ru" className={`dark ${mono.variable}`} suppressHydrationWarning>
       <body className="min-h-screen font-sans">
         {children}
         <Toaster

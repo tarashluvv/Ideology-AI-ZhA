@@ -1,9 +1,9 @@
 export type Lang = "en" | "ru" | "kk";
 
 export const LANGUAGES: { id: Lang; label: string; native: string }[] = [
-  { id: "en", label: "English", native: "English" },
   { id: "ru", label: "Russian", native: "Русский" },
   { id: "kk", label: "Kazakh", native: "Қазақша" },
+  { id: "en", label: "English", native: "English" },
 ];
 
 type Dict = Record<string, string>;
@@ -175,5 +175,5 @@ export function t(lang: Lang, key: string, vars?: Record<string, string | number
 }
 
 export function normalizeLang(v: unknown): Lang {
-  return v === "ru" || v === "kk" || v === "en" ? v : "en";
+  return v === "ru" || v === "kk" || v === "en" ? v : "ru";
 }
